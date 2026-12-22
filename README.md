@@ -1,0 +1,33 @@
+# Linux on the Samsung Galaxy A12 (SM-A125F, MT6765)
+
+A public log of an attempt to boot Linux on this phone, including what fails.
+
+> **AI disclosure:** this repository is written with the help of generative AI
+> (Claude). [Nura](https://docs.postmarketos.org/policies-and-processes/development/ai-policy.html)
+> (formerly postmarketOS) forbids AI-assisted contributions. Do not submit
+> anything from here to Nura: no code, issues, comments or wiki text.
+> This project is not affiliated with Nura or Samsung.
+
+**Not for the A12 Nacho (SM-A127F, Exynos 850).** Flashing can brick a phone;
+you do this at your own risk.
+
+## Progress
+
+| Milestone | Status |
+|---|---|
+| [M0: stock firmware identified, downloaded, hashed](docs/M0-stock-firmware.md) | Done 2026-12-22 |
+| M1: bootloader unlocked | Not started |
+
+The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
+Flash attempts are recorded in [LOG.md](LOG.md).
+
+Samsung's firmware is copyrighted, so it is not in this repository. Only the
+hashes and the steps to download it from Samsung are.
+
+## License
+
+Copyright (c) 2026 Akashic-archives
+
+[GPL-2.0-only](LICENSE), the same license as the Linux kernel. If you
+distribute modified versions, you must share their source under it too.
+This does not cover Samsung's firmware or the third-party tools mentioned here.
