@@ -1,0 +1,12 @@
+# Samsung's copyrighted firmware and third-party binaries: publish hashes, not files
+/firmware/
+/tools/
+*.zip
+*.enc4
+*.tar
+*.tar.md5
+*.img
+*.img.lz4
+*.bin
+# Device-specific dumps can contain IMEI, serial number or calibration data
+/private/
