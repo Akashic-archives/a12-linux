@@ -15,7 +15,7 @@ touch fix. **[owner]** means tried by hand, **[device]** means read over adb.
 | Brightness | working, seems a little lower than Samsung's [owner]; it was already at the maximum, with automatic brightness off [device] |
 | Battery while locked | 83% to 82% in 30 minutes, with the Always-On fix active [owner] |
 | App crashes | none logged [device] |
-| GPS | not tested. It was only requested for a few seconds; no position yet [device] |
+| GPS | working well while standing still, tested after [G3](G3-super-install.md) [owner]; not tested while moving |
 | Bluetooth audio, headphone jack | not tested yet |
 | Calls, mobile data | not tested, no SIM |
 
