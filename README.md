@@ -21,7 +21,7 @@ you do this at your own risk.
 | [M3: modified boot image (go / no-go)](docs/M3-boot-test.md) | NO-GO 2026-12-23 |
 | M4 to M8: custom kernel and Nura port | Blocked by M3 |
 | [G1: LineageOS started temporarily with DSU](docs/G1-lineage-dsu.md) | **Works** 2026-12-23 |
-| G2: hardware checked on LineageOS | Not started |
+| [G2: hardware checked on LineageOS](docs/G2-hardware-check.md) | Mostly working; GPS, Bluetooth audio and jack to test |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).
