@@ -17,7 +17,8 @@ you do this at your own risk.
 |---|---|
 | [M0: stock firmware identified, downloaded, hashed](docs/M0-stock-firmware.md) | Done 2026-12-22 |
 | [M1: bootloader unlocked](docs/M1-bootloader-unlock.md) | Done 2026-12-23 |
-| M2: stock firmware restored once | Not started |
+| [M2: stock firmware restored once](docs/M2-stock-restore.md) | Done 2026-12-23 |
+| M3: phone boots a modified boot image (go / no-go) | Not started |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).
