@@ -51,3 +51,148 @@ here is the file's size and samloader checks the expanded size itself.
   kept (`scp1` to `optics`), then `Ending session...` and `Rebooting device...`
 - Screen: not recorded; the phone restarted into Android by itself
 - Result: **success**. See [docs/M2-stock-restore.md](docs/M2-stock-restore.md).
+
+## Flash 2 (M3, test A): vbmeta with verification off
+
+- Date: 2026-12-23
+- Purpose: does the bootloader accept an altered `vbmeta` when everything else is
+  stock? One change only.
+- Image: `vbmeta-noverify.img`, made by `scripts/make-m3-images.py`; 1 byte differs
+  from stock (flags 0 to 3)
+- SHA-256: `571eed38648f008e2284480b82e700b29e46ac4f11a44f4d186f3b9fd732c9f6`
+- Size: 8128 bytes. Partition `vbmeta`: 65536 bytes.
+- Expected side effect: the Knox warranty bit changes to 0x1 permanently
+- Undo: flash the stock `vbmeta.img`
+  (`19ec6201f161615ab4bb633a2729fdc9f06d758ee01762b49e925df77e12ef86`), or repeat
+  flash 1
+- Command: `samloader flash -p vbmeta vbmeta-noverify.img`
+- Output: `vbmeta flash successful`, then `Ending session...`, `Rebooting device...`
+- Screen: stock recovery with "can't load Android system, your data may be corrupt";
+  reboot recovery cause "unknown", reason `[R]`. No warranty bit message was seen.
+- Fix: one **Factory data reset** from that menu, then Android started first time.
+  Likely cause: the old data's encryption keys were tied to the previous verified
+  boot state [assumption].
+- Result: **success**. Read over adb afterwards: warranty bit 0 to 1, bootloader
+  still unlocked, `ro.boot.vbmeta.*` and `ro.boot.veritymode` empty, and Android's
+  partitions mounted without the extra dm-verity layer (`dm-0` to `dm-3`, before
+  `dm-4` to `dm-7`).
+
+### What went wrong after flash 2
+
+1. After the factory reset, the phone was set up without internet.
+2. On the next visit to Download mode, KG STATE was `Prenormal` and CURRENT BINARY
+   was Samsung Official. Test B was stopped before flashing.
+3. Leaving Download mode, the phone refused to start: "Only official released
+   binaries are allowed to be flashed: vbmeta" and "Security error: this phone
+   flashed unauthorized software & locked".
+
+So a modified phone only starts while KnoxGuard is satisfied. **After any factory
+reset, connect to the internet before restarting.**
+
+## Flash 3 (M3): restore stock vbmeta
+
+- Date: 2026-12-23
+- Purpose: recover from the refusal above
+- Image: untouched stock `vbmeta.img`, 8128 bytes; partition 65536 bytes
+- SHA-256: `19ec6201f161615ab4bb633a2729fdc9f06d758ee01762b49e925df77e12ef86`
+- Undo: not needed, this is stock
+- Command: `samloader flash -p vbmeta vbmeta-stock.img`
+- Factory reset: the owner thinks none was needed (not certain)
+- Result: **success**, Android starts. **OEM unlocking** was missing from Developer
+  options while offline (checked 3 times) and came back, on and greyed out, after
+  connecting to Wi-Fi. The bootloader is still unlocked.
+- KnoxGuard then logged `rlcState : Checking`. To read this without Download mode,
+  open Developer options on the phone, then run
+  `adb logcat -d | grep rlcState`.
+
+## Flash 4 (M3, test A again): vbmeta with verification off
+
+- Date: 2026-12-23
+- Image, hash, sizes and undo: same as flash 2
+- Purpose: return to the state test B needs, this time with KG STATE `Checking`
+- Before flashing: KG STATE must be `Checking`, `Completed` or `Broken`
+- Expected: a factory reset is needed; connect to Wi-Fi during setup
+- Command: `samloader flash -p vbmeta vbmeta-noverify.img`
+- Screen: KG STATE `Checking` in Download mode before flashing. Android then
+  started directly, with data and Wi-Fi intact and **no factory reset**.
+- Result: **success**. Over adb: `ro.boot.vbmeta.*` empty, Android's partitions
+  mounted without dm-verity, OEM unlocking on, `rlcState : Checking`.
+- Correction: this makes the encryption key explanation under flash 2 doubtful. Why
+  only flash 2 needed a factory reset is unknown.
+
+## Flash 5 (M3, test B): boot image with a harmless label
+
+- Date: 2026-12-23
+- Purpose: does the phone start a modified `boot` image? One change only; the
+  altered `vbmeta` from flash 4 stays in place.
+- Image: `boot-label.img`, made by `scripts/make-m3-images.py`. Stock kernel and
+  ramdisk, with ` androidboot.a12test=1` added to the command line (22 bytes).
+- SHA-256: `c8c70c74f95a41b5b80cefdcf2e19f61794a4a1997eb7ca16f599cd1b28419d1`
+- Size: 33554432 bytes. Partition `boot`: 33554432 bytes.
+- Before flashing: KG STATE must be `Checking`, `Completed` or `Broken`
+- Pass condition: Android starts and `getprop ro.boot.a12test` prints `1`
+- Undo: flash the stock `boot.img`
+  (`98f7e7b32717d198cd6affa07be6b5c9aad0ae3b52eab351c0dcf374b8a3f571`), or repeat
+  flash 1
+- Command: `samloader flash -p boot boot-label.img`
+- Screen: a message about the warranty bit and `vbmeta`, then endless restarts
+- Result: **failed**, restart loop. The flash itself was accepted.
+- Open question: the label may not be harmless. The bootloader contains the messages
+  "CMDLINE parameter modified" and "CMDLINE include invalid parameter".
+
+## Flash 6 (M3): restore stock boot
+
+- Date: 2026-12-23
+- Image: untouched stock `boot.img`, 33554432 bytes; partition 33554432 bytes
+- SHA-256: `98f7e7b32717d198cd6affa07be6b5c9aad0ae3b52eab351c0dcf374b8a3f571`
+- Undo: not needed, this is stock
+- Command: `samloader flash -p boot boot-stock.img`
+- Result: **success**. Android starts with data, Wi-Fi and OEM unlocking intact, and
+  `rlcState : Checking`. The altered `vbmeta` is still in place.
+
+### What the bootloader does (log of this successful start)
+
+Android keeps bootloader logs that adb can read without root: list the tags with
+`adb shell dumpsys dropbox`, then add `--print SYSTEM_LAST_KMSG_...`. They contain
+device identifiers, so do not publish them whole.
+
+- Even with AVB verification off, the bootloader checks a separate Samsung signature:
+  `Signature verification failed (vbmeta)` and `succeed (boot)`.
+- For `vbmeta` it only sets the warranty bit and continues.
+- No saved log shows what it does when `boot` fails this check.
+
+## Flash 7 (M3, test C): boot image with one unused byte changed
+
+- Date: 2026-12-23
+- Purpose: separate the two suspects. Kernel, ramdisk and command line are identical
+  to stock, so only a signature or hash check can notice the difference.
+- Image: `boot-padding.img`, made by `scripts/make-m3-images.py`; the byte at offset
+  2047, in the empty space after the header, is 1 instead of 0
+- SHA-256: `27a44a7246463120af672c2bdde1048d50a689cfd632655cb2b315a58e9fee97`
+- Size: 33554432 bytes. Partition `boot`: 33554432 bytes.
+- Before flashing: KG STATE must be `Checking`, `Completed` or `Broken`
+- If Android starts: modified `boot` images work, and the label caused the failure
+- If it restarts: any unsigned `boot` is rejected, whatever the change
+- Undo: same as flash 6
+- Command: `samloader flash -p boot boot-padding.img`
+- Screen: warning about the unlocked bootloader, `Set Warranty Bit : vbmeta`, Samsung
+  logo, logo disappears, screen black but apparently backlit, restart. It is off for
+  less than 2 seconds, then the cycle repeats. `boot` was not named in the message.
+- Result: **failed**, restart loop
+- Conclusion: the label in flash 5 was not needed to cause the failure. One unused
+  byte is enough, so something checks the whole `boot` image.
+- Not known: which part restarts the phone. The black, backlit screen suggests it
+  happens after the bootloader hands over to the kernel [assumption].
+
+## Flash 8 (M3): restore stock boot
+
+- Date: 2026-12-23
+- Image, hash, sizes and command: same as flash 6
+- Result: **success**. Android starts, Wi-Fi and OEM unlocking are intact,
+  `rlcState : Checking`. The saved log shows `Signature verification succeed (boot)`.
+
+## M3 status: not passed
+
+- Works: altered `vbmeta` with stock `boot`, while KnoxGuard is satisfied
+- Fails: any change to `boot` tried so far (flashes 5 and 7)
+- M4 must not start until this is solved or the plan is changed.

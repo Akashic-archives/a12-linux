@@ -56,7 +56,7 @@ Do not start a milestone until the previous one is done.
 - [x] M0: Stock firmware for the phone's own region downloaded and hashed
 - [x] M1: Bootloader unlocked, Download mode status photographed
 - [x] M2: Stock firmware restored successfully once
-- [ ] M3: GO / NO-GO. Phone boots a minimally modified boot image
+- [x] M3: NO-GO for a custom kernel (altered vbmeta boots; any boot change loops). See docs/M3-boot-test.md
 - [ ] M4: Samsung's kernel source builds, and stock Android boots with it
 - [ ] M5: Nura initramfs starts, debug shell reachable over USB
 - [ ] M6: Nura root filesystem boots, SSH over USB works
