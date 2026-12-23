@@ -37,7 +37,7 @@ To leave Download mode, hold Volume Down + Power for about 10 seconds.
 | KG STATE | not shown | Checking | [owner] |
 | WARRANTY VOID | 0x0 | 0x0 | [owner] |
 | CURRENT BINARY | Samsung Official | Samsung Official | [owner] |
-| RP SWREV | B6 NS6 K6 S6 | not re-read | [owner] |
+| RP SWREV | B6 NS6 K6 S6 | B6 NS6 K6 S6 | [owner] |
 
 - KG STATE only appeared after the unlock. `Checking` counts as unlocked in
   [Magisk's Samsung guide](https://topjohnwu.github.io/Magisk/install.html)
