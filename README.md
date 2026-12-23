@@ -16,7 +16,8 @@ you do this at your own risk.
 | Milestone | Status |
 |---|---|
 | [M0: stock firmware identified, downloaded, hashed](docs/M0-stock-firmware.md) | Done 2026-12-22 |
-| M1: bootloader unlocked | Not started |
+| [M1: bootloader unlocked](docs/M1-bootloader-unlock.md) | Done 2026-12-23 |
+| M2: stock firmware restored once | Not started |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).
