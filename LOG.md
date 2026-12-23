@@ -197,3 +197,24 @@ device identifiers, so do not publish them whole.
 - Works: altered `vbmeta` with stock `boot`, while KnoxGuard is satisfied
 - Fails: any change to `boot` tried so far (flashes 5 and 7)
 - M4 must not start until this is solved or the plan is changed.
+
+## DSU 1 (G1): LineageOS 19.1 started temporarily
+
+- Date: 2026-12-23
+- Purpose: does another Android system start on Samsung's `boot` and `vendor`?
+- Not a flash: DSU stores the system in `userdata` and leaves the partitions alone
+- Image: `lineage-19.1-20250606-UNOFFICIAL-arm64_bvN.img.gz` by AndyYan, from
+  <https://sourceforge.net/projects/andyyan-gsi/files/lineage-19.x/>
+- Size: 942439829 bytes; unpacked 2120945664 bytes (raw ext4, not sparse)
+- MD5 (published): `e2abb11154602aedc6773b164ab1fb8f`, matches
+- SHA-256 (ours): `c3d4e8c2034c9acd272c5551e30f2b0791d2c7121df56fcc2dbda720fc0ac997`
+- Contents: Android 12L, security patch 2025-03-05, no Google apps, no root.
+  Unofficial `userdebug` build signed with public test keys: do not use it for
+  private accounts.
+- Before starting: `rlcState : Checking`, `gsi_tool status` says `normal`
+- Undo: restart the phone; then **Discard** in the DSU notification
+- Screen: LineageOS started and showed its setup. Touch stopped after the screen timed
+  out and woke up again.
+- Fix: "Force allow Always-On Display" in Phh Treble Settings, then a restart into
+  Lineage. Touch then worked after the screen had been off for about 50 seconds.
+- Result: **success**. See [docs/G1-lineage-dsu.md](docs/G1-lineage-dsu.md).
