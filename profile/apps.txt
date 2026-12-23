@@ -1,0 +1,8 @@
+# One F-Droid app per line. Add, remove or comment out lines as you like.
+org.fdroid.fdroid            # app store
+org.mozilla.fennec_fdroid    # web browser
+com.termux                   # terminal
+app.organicmaps              # maps
+de.mm20.launcher2.release    # launcher (Kvaesitso)
+com.donnnno.arcticons        # icons
+helium314.keyboard           # keyboard (HeliBoard)

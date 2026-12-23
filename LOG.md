@@ -221,7 +221,7 @@ device identifiers, so do not publish them whole.
 
 ## Flash 9 (G3): LineageOS 19.1 in super
 
-- Date: planned 2026-12-23
+- Date: 2026-12-23
 - Image: `super-lineage-19.1.img`, made by `scripts/make-gsi-super.py` from the stock
   `super.img` and the GSI of DSU 1. Only the `system` slot differs.
 - Image size: 3808052044 bytes (sparse), 5679087616 bytes unpacked
@@ -232,5 +232,24 @@ device identifiers, so do not publish them whole.
       ../../tools/samloader-3.0.0/samloader flash -p super super-lineage-19.1.img
 
 - Undo: full stock firmware as in flash 1. This is allowed with any KG STATE.
-- Screen: pending
+- Then: data wiped in Samsung's recovery before the first start of Lineage
+- Screen: LineageOS started. It came back by itself after a normal restart.
+- Result: **success**. KG STATE stayed `CHECKING`. See
+  [docs/G3-super-install.md](docs/G3-super-install.md).
+
+## Flash 10 (G4): the same LineageOS with su
+
+- Date: planned
+- Image: `super-lineage-19.1-su.img`, made by `scripts/make-gsi-super.py` from
+  `lineage-19.1-20250606-UNOFFICIAL-arm64_bvS.img.gz` (942756055 bytes,
+  MD5 `159b9a38e4c916c2d238845328fd27ff`, matches the publisher,
+  SHA-256 `a70b6b05176ed72713d055222427054930b77cac51a89740c0ab623206cb6807`)
+- Image size: 3808564044 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `02b1ba8acef4abd6ffc4fc02bdfff3b0a52f7f22ea503cd867be66e417c4cb54`
+- Command, from `firmware/g3-super`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-lineage-19.1-su.img
+
+- Undo: flash the image of flash 9 the same way, or the full stock firmware
 - Result: pending

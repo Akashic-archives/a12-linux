@@ -18,7 +18,7 @@ The owner wants to understand the work, so explain each step before doing it.
   an altered `vbmeta` boots, but any change to `boot` causes a restart loop.
 - Region: MWD (Morocco), CSC family OJM
 - State since M3: bootloader unlocked, Knox bit 0x1 (permanent), altered `vbmeta`
-  installed, everything else stock
+  installed. Since G3, LineageOS is in the `system` slot of `super`; the rest is stock
 - KnoxGuard: with KG STATE "Prenormal" the phone refuses to start while anything
   custom is installed. This happened after a factory reset without internet.
 - No SIM in the phone, so calls and mobile data cannot be tested
@@ -78,7 +78,7 @@ Do not start a milestone until the previous one is done.
 - [x] G1: **GO**. LineageOS 19.1 starts with DSU, touch fix found. See `docs/G1-lineage-dsu.md`
 - [ ] G2: Hardware checked on the GSI: touch after screen lock, Wi-Fi, sound, camera,
       fingerprint, Bluetooth, charging
-- [ ] G3: GO / NO-GO. GSI installed permanently in `super`
+- [x] G3: **GO**. LineageOS 19.1 runs from `super`. See `docs/G3-super-install.md`
 - [ ] G4: Used daily for a few weeks, problems documented
 
 ### Idea, not planned
