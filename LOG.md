@@ -218,3 +218,19 @@ device identifiers, so do not publish them whole.
 - Fix: "Force allow Always-On Display" in Phh Treble Settings, then a restart into
   Lineage. Touch then worked after the screen had been off for about 50 seconds.
 - Result: **success**. See [docs/G1-lineage-dsu.md](docs/G1-lineage-dsu.md).
+
+## Flash 9 (G3): LineageOS 19.1 in super
+
+- Date: planned 2026-12-23
+- Image: `super-lineage-19.1.img`, made by `scripts/make-gsi-super.py` from the stock
+  `super.img` and the GSI of DSU 1. Only the `system` slot differs.
+- Image size: 3808052044 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `eca54ddf3670d8e77453902c1975752b81bb0f4bfa79de7baa556c46436ccd0d`
+- Command, from `firmware/g3-super`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-lineage-19.1.img
+
+- Undo: full stock firmware as in flash 1. This is allowed with any KG STATE.
+- Screen: pending
+- Result: pending

@@ -22,6 +22,7 @@ you do this at your own risk.
 | M4 to M8: custom kernel and Nura port | Blocked by M3 |
 | [G1: LineageOS started temporarily with DSU](docs/G1-lineage-dsu.md) | **Works** 2026-12-23 |
 | [G2: hardware checked on LineageOS](docs/G2-hardware-check.md) | Mostly working; GPS, Bluetooth audio and jack to test |
+| [G3: LineageOS installed in `super`](docs/G3-super-install.md) | Image built, not flashed yet |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).
