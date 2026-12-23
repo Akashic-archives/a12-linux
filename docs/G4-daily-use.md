@@ -8,7 +8,7 @@ Started 2026-12-23. **[owner]** means noticed by hand, **[device]** means read o
 | Problem | Known so far |
 |---|---|
 | Scrolling is a bit glitchy. When changing from scrolling down to up, it first moves further down, glitches, then goes up [owner] | Janky frames: 10% in F-Droid, 19% in the launcher; the display service counted 12,932 frames missed because of the GPU [device]. No normal value to compare with. Seems to affect some apps only [owner]. Cause unknown |
-| In F-Droid, a whole word can be typed with nothing happening, not even key animations. Then it all appears at once. Not every time [owner] | F-Droid stopped responding to the screen for up to 7 seconds at that time [device]. Whether the missing key animations have the same cause is unknown |
+| In F-Droid, a whole word can be typed with nothing happening, not even key animations. Then it all appears at once. Not every time [owner] | F-Droid stopped responding to the screen for up to 7 seconds at that time [device]. Typing is fine in other apps, so it is F-Droid [owner] |
 | F-Droid freezes before the search opens, then works once the keyboard is visible [owner] | Probably the same freezes [assumption] |
 | Almost white text on white buttons when installing an app from the browser [owner] | Cause unknown |
 
@@ -16,7 +16,17 @@ No broken functions noticed so far [owner]. During the check the phone had 2.1 G
 memory available and little waiting for the processor [device], so a general lack of
 memory is unlikely.
 
-To do: record the screen while scrolling, to see whether the glitch is in the video.
+## To do after a few weeks of daily use
+
+- [ ] `su` on the phone: find a trustworthy copy of the `me.phh.superuser` app (it is no
+      longer in F-Droid's main list), then flash 10. Whether the data can stay is not known.
+- [ ] Record the screen while scrolling, to see whether the glitch is in the video
+- [ ] F-Droid freezes: try another F-Droid client
+- [ ] Almost white button text: take a screenshot
+- [ ] Bluetooth audio, headphone jack, GPS while moving
+- [ ] Other rear cameras and maximum brightness, with Phh Treble Settings
+- [ ] Newer security patches: try LineageOS 21 with DSU first
+- [ ] Test `phone-profile.sh apply`, then consider defaults in the system image
 
 ## Saving apps and settings
 
