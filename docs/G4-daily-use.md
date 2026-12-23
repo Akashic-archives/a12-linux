@@ -12,6 +12,10 @@ Started 2026-12-23. **[owner]** means noticed by hand, **[device]** means read o
 | F-Droid freezes before the search opens, then works once the keyboard is visible [owner] | Probably the same freezes [assumption] |
 | Almost white text on white buttons when installing an app from the browser [owner] | Cause unknown |
 
+Touch stopped working after "Always show time and info" was turned off, and worked again
+after a forced restart and turning it back on [owner]. That setting is part of the
+[touch fix](G1-lineage-dsu.md), so leave it on.
+
 No broken functions noticed so far [owner]. During the check the phone had 2.1 GB of
 memory available and little waiting for the processor [device], so a general lack of
 memory is unlikely.
@@ -23,6 +27,7 @@ memory is unlikely.
 - [ ] Record the screen while scrolling, to see whether the glitch is in the video
 - [ ] F-Droid freezes: try another F-Droid client
 - [ ] Almost white button text: take a screenshot
+- [ ] Touch: look for a fix that does not need the Always-On Display
 - [ ] Bluetooth audio, headphone jack, GPS while moving
 - [ ] Other rear cameras and maximum brightness, with Phh Treble Settings
 - [ ] Newer security patches: try LineageOS 21 with DSU first
