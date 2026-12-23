@@ -55,6 +55,13 @@ setup. A restart brings it back [owner].
 3. Settings > Phh Treble Settings > Misc features > **Force allow Always-On Display**
 4. Restart into Lineage again.
 
+**Keep Settings > Display > "Always show time and info" on.** It is the Always-On
+Display, so turning it off brings the problem back [owner]. If that happens:
+
+1. Unplug the cable and hold Volume Down + Power for about 10 seconds. The phone
+   restarts and touch works until the screen turns off. Nothing is erased.
+2. Before the screen turns off, turn "Always show time and info" on again.
+
 Checked: screen off for about 50 seconds with the power button, then normal touches in
 the kernel log [device]. The touch chip is a Novatek (`NVT-ts`) [device]; other A12
 units may have a different one. The idea comes from an
