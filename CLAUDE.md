@@ -1,6 +1,9 @@
 # Linux on a Samsung Galaxy A12 (SM-A125F/DS)
 
-Private learning project. Goal: boot Nura (formerly postmarketOS) on this phone.
+Learning project, shared publicly so that others can keep this phone out of e-waste.
+Document failures as carefully as successes.
+Original goal: boot Nura (formerly postmarketOS). M3 blocked the planned route, so
+the current goal is LineageOS as a GSI on Samsung's own kernel.
 The owner wants to understand the work, so explain each step before doing it.
 
 ## Known facts
@@ -11,7 +14,14 @@ The owner wants to understand the work, so explain each step before doing it.
 - Stock kernel: 4.19.188
 - Display: 720x1600 LCD. Storage: eMMC.
 - Nura has no package for this phone. Every feature is listed as untested.
-- One wiki user says their A12 refuses to boot with ANY modification.
+- One wiki user says their A12 refuses to boot with ANY modification. Tested in M3:
+  an altered `vbmeta` boots, but any change to `boot` causes a restart loop.
+- Region: MWD (Morocco), CSC family OJM
+- State since M3: bootloader unlocked, Knox bit 0x1 (permanent), altered `vbmeta`
+  installed, everything else stock
+- KnoxGuard: with KG STATE "Prenormal" the phone refuses to start while anything
+  custom is installed. This happened after a factory reset without internet.
+- No SIM in the phone, so calls and mobile data cannot be tested
 
 This is NOT the A12 Nacho (SM-A127F, `samsung-a12s`, Exynos 850).
 Never use its kernels, device trees, uniLoader port or TWRP images.
@@ -29,7 +39,9 @@ Never use its kernels, device trees, uniLoader port or TWRP images.
 4. Never repartition and never use a different PIT file.
 5. Never flash firmware with a bootloader revision below 6.
 6. Never relock the bootloader while anything custom is installed.
-7. Stop if Download mode shows KG State "Prenormal".
+7. Stop if Download mode shows KG State "Prenormal". Only stock images may be
+   flashed in that state. After any factory reset, connect to the internet and
+   confirm `rlcState : Checking` over adb before restarting.
 8. Before each flash, record the image's SHA-256, its size, the partition's size,
    and how to undo the change.
 
@@ -56,12 +68,36 @@ Do not start a milestone until the previous one is done.
 - [x] M0: Stock firmware for the phone's own region downloaded and hashed
 - [x] M1: Bootloader unlocked, Download mode status photographed
 - [x] M2: Stock firmware restored successfully once
-- [x] M3: NO-GO for a custom kernel (altered vbmeta boots; any boot change loops). See docs/M3-boot-test.md
-- [ ] M4: Samsung's kernel source builds, and stock Android boots with it
-- [ ] M5: Nura initramfs starts, debug shell reachable over USB
-- [ ] M6: Nura root filesystem boots, SSH over USB works
-- [ ] M7: Display, touch, Wi-Fi
-- [ ] M8: Try the MT6765 mainline kernel fork
+- [x] M3: GO / NO-GO. Result: **NO-GO** for a modified `boot`. See `docs/M3-boot-test.md`
+- [ ] M4-M8: **blocked by M3**. Do not start unless the owner changes the safety rules.
+      M4 kernel build, M5 Nura initramfs, M6 Nura root filesystem, M7 display, touch
+      and Wi-Fi, M8 mainline kernel
+
+### GSI track (keeps Samsung's `boot`)
+
+- [ ] G1: GO / NO-GO. LineageOS GSI starts temporarily with DSU
+- [ ] G2: Hardware checked on the GSI: touch after screen lock, Wi-Fi, sound, camera,
+      fingerprint, Bluetooth, charging
+- [ ] G3: GO / NO-GO. GSI installed permanently in `super`
+- [ ] G4: Used daily for a few weeks, problems documented
+
+### Idea, not planned
+
+- [ ] N1: a normal Linux system in `super`, started by Samsung's untouched `boot`
+
+### G1 details
+
+- DSU is Android's own way to try another system. It is stored in `userdata`, does
+  not replace the installed Android, and a normal restart should return to it.
+- Installing it writes to the phone, so the owner runs every command.
+- Use an arm64 GSI. Record its source, version and SHA-256.
+- Before starting: KG State must be "Checking".
+
+### G3 details
+
+- Do not start until G2 is acceptable. Others report restart loops on revision 3 and
+  up when a GSI is flashed into `super` (not verified).
+- Keep Samsung's `vendor`, `product` and `odm`, and build the image to fit `super`.
 
 ### M3 details
 
