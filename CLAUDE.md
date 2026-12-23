@@ -75,7 +75,7 @@ Do not start a milestone until the previous one is done.
 
 ### GSI track (keeps Samsung's `boot`)
 
-- [ ] G1: GO / NO-GO. LineageOS GSI starts temporarily with DSU
+- [x] G1: **GO**. LineageOS 19.1 starts with DSU, touch fix found. See `docs/G1-lineage-dsu.md`
 - [ ] G2: Hardware checked on the GSI: touch after screen lock, Wi-Fi, sound, camera,
       fingerprint, Bluetooth, charging
 - [ ] G3: GO / NO-GO. GSI installed permanently in `super`
