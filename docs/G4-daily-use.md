@@ -7,10 +7,32 @@ Started 2026-12-23. **[owner]** means noticed by hand, **[device]** means read o
 
 | Problem | Known so far |
 |---|---|
-| Scrolling is a bit glitchy. When changing from scrolling down to up, it first moves further down, glitches, then goes up [owner] | Janky frames: 10% in F-Droid, 19% in the launcher; the display service counted 12,932 frames missed because of the GPU [device]. No normal value to compare with. Cause unknown |
+| Scrolling is a bit glitchy. When changing from scrolling down to up, it first moves further down, glitches, then goes up [owner] | Janky frames: 10% in F-Droid, 19% in the launcher; the display service counted 12,932 frames missed because of the GPU [device]. No normal value to compare with. Seems to affect some apps only [owner]. Cause unknown |
+| In F-Droid, a whole word can be typed with nothing happening, not even key animations. Then it all appears at once. Not every time [owner] | F-Droid stopped responding to the screen for up to 7 seconds at that time [device]. Whether the missing key animations have the same cause is unknown |
+| F-Droid freezes before the search opens, then works once the keyboard is visible [owner] | Probably the same freezes [assumption] |
 | Almost white text on white buttons when installing an app from the browser [owner] | Cause unknown |
 
-No broken functions noticed so far [owner].
+No broken functions noticed so far [owner]. During the check the phone had 2.1 GB of
+memory available and little waiting for the processor [device], so a general lack of
+memory is unlikely.
+
+To do: record the screen while scrolling, to see whether the glitch is in the video.
+
+## Saving apps and settings
+
+[`phone-profile.sh`](../scripts/phone-profile.sh) keeps them in two text files that can
+be edited by hand: [`apps.txt`](../profile/apps.txt) and
+[`settings.txt`](../profile/settings.txt).
+
+    scripts/phone-profile.sh save     # phone to files, only reads the phone
+    scripts/phone-profile.sh diff     # show the differences, only reads the phone
+    scripts/phone-profile.sh apply    # files to phone, asks first
+
+It uses normal Android commands, so it should work on other phones too [assumption].
+`save` and `diff` were tested here; `apply` was not. It does not save data inside apps,
+Wi-Fi passwords, the home screen, or the [touch fix](G1-lineage-dsu.md).
+
+Idea for later: put these apps and settings in the system image as defaults.
 
 ## Root
 
