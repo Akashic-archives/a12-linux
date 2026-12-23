@@ -54,7 +54,7 @@ Keep this repository's work separate from anything the owner writes by hand.
 Do not start a milestone until the previous one is done.
 
 - [x] M0: Stock firmware for the phone's own region downloaded and hashed
-- [ ] M1: Bootloader unlocked, Download mode status photographed
+- [x] M1: Bootloader unlocked, Download mode status photographed
 - [ ] M2: Stock firmware restored successfully once
 - [ ] M3: GO / NO-GO. Phone boots a minimally modified boot image
 - [ ] M4: Samsung's kernel source builds, and stock Android boots with it
