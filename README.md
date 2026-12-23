@@ -19,6 +19,8 @@ you do this at your own risk.
 | [M1: bootloader unlocked](docs/M1-bootloader-unlock.md) | Done 2026-12-23 |
 | [M2: stock firmware restored once](docs/M2-stock-restore.md) | Done 2026-12-23 |
 | [M3: modified boot image (go / no-go)](docs/M3-boot-test.md) | NO-GO 2026-12-23 |
+| M4 to M8: custom kernel and Nura port | Blocked by M3 |
+| G1: LineageOS started temporarily with DSU | Not started |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).

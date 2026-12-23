@@ -4,7 +4,8 @@ Date: 2026-12-23. The owner ran every flash. Full per-flash records, with hashes
 and sizes, are in [LOG.md](../LOG.md), flashes 2 to 8.
 
 Claims are **[device]** (read over adb or from the phone's own bootloader log),
-**[source]** (read from the firmware) or **[forum]** (community reports, unverified).
+**[source]** (read from the firmware) or **[forum]** (community reports that we did
+not verify).
 
 ## Result: NO-GO for a custom kernel by the means this project allows
 
@@ -17,25 +18,36 @@ Claims are **[device]** (read over adb or from the phone's own bootloader log),
 
 ## Why
 
-The phone's `boot` partition carries an inner Samsung signature (SignerVer02) that
-the bootloader (`lk`) checks before Android Verified Boot. The phone's saved boot
-log shows `SECURE : Signature verification succeed (boot)` on the stock image and
-`failed (vbmeta)` on the altered one. [device] A community diagnosis for this exact
-model says the same: the inner signature is checked by BROM then preloader then
-`lk`, and a failure there reboots the device; only a patched `lk` or a test-point
-BROM exploit gets past it. [forum]
+What the phone's log of a **successful** start shows [device]:
 
-Both of those break this project's safety rules (never write `lk`, never open the
-phone), so they were not attempted.
+1. Android Verified Boot (AVB) runs first and reports the altered `vbmeta`.
+2. The bootloader (`lk`) then checks a separate Samsung signature:
+   `Signature verification failed (vbmeta)`, `succeed (boot)`.
+3. For `vbmeta` it sets the warranty bit and continues.
+
+No log of a failed start could be read, so the cause of the restart is not proven
+here. The best explanation is from someone who analysed the revision 4 bootloader
+of this model in [Magisk issue 7254](https://github.com/topjohnwu/Magisk/issues/7254)
+[forum]: when the Samsung signature after `SEANDROIDENFORCE` in `boot` is wrong,
+`lk` calls the secure system (TEE), and the phone restarts before the kernel is
+started, even with an unlocked bootloader. Our results on revision 6 fit this.
+
+The known ways around it replace `lk` or use a BROM exploit, usually after opening
+the phone. This project's safety rules forbid both, so they were not attempted.
+Some revision 6 owners reported success with only a special `vbmeta`, but others
+got restart loops, and the author later withdrew that guide [forum].
 
 ## What this rules in and out
 
-- Out: custom kernel (old M4, M8), custom recovery, a Linux image that needs its
-  own `boot`.
-- Still open: a GSI such as LineageOS, which keeps Samsung's `boot` and only
-  replaces parts of `super`. Verification of the dynamic partitions is already off
-  after the `vbmeta` step. Not yet tested on this phone; a DSU GSI attempt by
-  another A125F owner bootlooped. [forum]
+- Blocked: a custom kernel (M4, M8) and any Linux image that needs its own `boot`
+  (M5, M6, M7 as planned).
+- Probably blocked: custom recovery. Not tested here; others report the same
+  restart loop [forum].
+- Still open: a generic Android image (GSI), which keeps Samsung's `boot`.
+  - Started temporarily with DSU: reported to work on this model, including
+    LineageOS 19.1 on revision 6; one older report on revision 4 failed [forum].
+  - Flashed into `super`: reported to cause restart loops on revision 3 and up
+    [forum].
 
 ## Practical notes for other A12 owners
 

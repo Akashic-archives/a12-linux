@@ -181,8 +181,9 @@ device identifiers, so do not publish them whole.
 - Result: **failed**, restart loop
 - Conclusion: the label in flash 5 was not needed to cause the failure. One unused
   byte is enough, so something checks the whole `boot` image.
-- Not known: which part restarts the phone. The black, backlit screen suggests it
-  happens after the bootloader hands over to the kernel [assumption].
+- Not known: which part restarts the phone. Analysis of an older bootloader for this
+  model points to `lk` and the secure system, before the kernel starts [forum]. See
+  [docs/M3-boot-test.md](docs/M3-boot-test.md).
 
 ## Flash 8 (M3): restore stock boot
 
