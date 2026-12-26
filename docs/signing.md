@@ -4,7 +4,8 @@ Public GSIs without Google apps are signed with Android's test keys. Their priva
 are published, so anyone can make an app that the system trusts like its own.
 [`sign-gsi.py`](../scripts/sign-gsi.py) replaces them.
 
-Status: tested on the PC with LineageOS 21 and throwaway keys. **Not started on a phone yet.**
+Status: **works on the phone**. LineageOS 21 signed this way starts, both with the old 19.1
+data and after a wipe [device]. See flash 11 in [LOG.md](../LOG.md).
 
 ## Tools (Debian, no root needed)
 
@@ -46,3 +47,15 @@ All other files are identical to the original, checked file by file.
 - `HalfSheetUX.apk` and the `mediashell` entry use other Google certificates and were left
   as they are. Whether those keys are public is not known.
 - All modules use one key. Android's own builds use one key per module.
+
+## LineageOS 21 on this phone
+
+- **Touch**: same [fix](G1-lineage-dsu.md) as on 19.1. "Always show time and info" was not
+  in the Display settings until the phone was restarted after turning on "Force allow
+  Always-On Display" [owner]. Android reads that change only when it starts [device].
+- **Bluetooth crashes** each time it starts [device]. Android asks the chip for a setting
+  (`READ_DEFAULT_ERRONEOUS_DATA_REPORTING`), the chip answers "unknown command", and
+  Android 14 stops on that answer. The signing is probably not the cause [assumption].
+  To try: Phh Treble Settings > Misc features > the Bluetooth workaround > Mediatek. The
+  app has this choice [code], but the exact menu name and the effect are not checked.
+- Not tested again on 21: cameras, sound, fingerprint, GPS and battery life.

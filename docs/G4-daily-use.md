@@ -79,7 +79,8 @@ opens the top bar [owner]. The sensor is a Goodix GW36T1 [device].
 
 ## Using it to reach servers
 
-Weak points of this installation [device]:
+Weak points of LineageOS 19.1 [device]. The first three are improved by the
+[signed LineageOS 21](signing.md), but its kernel and drivers are still from October 2024:
 
 - Android patches from March 2025. Kernel and drivers from October 2024.
 - `ro.adb.secure=0`: with USB debugging on, any computer gets access without a prompt.

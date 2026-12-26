@@ -256,7 +256,7 @@ device identifiers, so do not publish them whole.
 
 ## Flash 11 (G5): LineageOS 21 signed with our own keys
 
-- Date: planned 2026-12-26
+- Date: 2026-12-26
 - Image: `super-lineage-21-signed.img`, made by `scripts/sign-gsi.py` and
   `scripts/make-gsi-super.py` from `lineage-21.0-20261220-UNOFFICIAL-arm64_bvN.img.gz`
   (1152548929 bytes, MD5 `fd058d2c680917b3ecfe15a9fba5df98`, matches the publisher,
@@ -271,5 +271,8 @@ device identifiers, so do not publish them whole.
 
 - Then: wipe data in recovery. Tried directly without DSU, decided by the owner.
 - Undo: flash 9's image the same way and wipe, or the full stock firmware
-- Screen: pending
-- Result: pending
+- Screen: LineageOS started, no error reported [owner]
+- Result: **works**. Android 14, security patch 2026-12-01, `release-keys`, SELinux
+  enforcing, `ro.adb.secure=1` and KG `CHECKING` [device]. It first started with the old
+  19.1 data, then the data was wiped. Touch works after locking, with the touch fix and one
+  more restart [owner]. Bluetooth crashes, see [signing.md](docs/signing.md)
