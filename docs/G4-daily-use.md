@@ -26,6 +26,7 @@ memory is unlikely.
       longer in F-Droid's main list), then flash 10. Whether the data can stay is not known.
 - [ ] Record the screen while scrolling, to see whether the glitch is in the video
 - [ ] F-Droid freezes: try another F-Droid client
+- [ ] Swipe on the power button, see above
 - [ ] Almost white button text: take a screenshot
 - [ ] Touch: look for a fix that does not need the Always-On Display
 - [ ] Bluetooth audio, headphone jack, GPS while moving
@@ -48,6 +49,42 @@ It uses normal Android commands, so it should work on other phones too [assumpti
 Wi-Fi passwords, the home screen, or the [touch fix](G1-lineage-dsu.md).
 
 Idea for later: put these apps and settings in the system image as defaults.
+
+## Notes from the first three days (2026-12-23 to 26)
+
+- Smooth apart from F-Droid [owner]. It ran 2 days and 18 hours without a restart [device].
+- Battery: about three days (noted Dec 25). It is not known whether that was from a full
+  charge, an estimate by the owner or Android's prediction [owner].
+- Measured: 11 to 12% used in 11 hours with the screen almost always off and the
+  Always-On fix active [device].
+- Four crash reports [device]: F-Droid stopped responding once, System UI crashed once on
+  the first start, and LineageParts crashed twice after a restart because a charging
+  service is missing. Only the F-Droid problem was noticed in use [owner].
+
+## Idea: swipe on the power button
+
+Wanted: sliding a finger down the power button, which is also the fingerprint sensor,
+opens the top bar [owner]. The sensor is a Goodix GW36T1 [device].
+
+- Samsung's `libbauthserver.so` contains a "navigation mode" [code]. The library may be
+  shared with other models, so this does not prove that it works on the A12.
+- The phone's feature list only says `capacitive_powerkey_phone`, with no gestures, and
+  no input device reports swipes to Android [device].
+- Next step: find out how the navigation mode is requested, and whether the sensor
+  answers. Not tried.
+
+## Using it to reach servers
+
+Weak points of this installation [device]:
+
+- Android patches from March 2025. Kernel and drivers from October 2024.
+- `ro.adb.secure=0`: with USB debugging on, any computer gets access without a prompt.
+- The system is signed with public test keys, so a malicious app could pretend to be part
+  of the system [assumption]. Install apps only from F-Droid.
+- The bootloader is unlocked. Data is encrypted, but a stolen phone can be modified.
+
+So: USB debugging and rooted debugging off, a strong screen lock, a separate SSH key only
+for this phone with a passphrase, and that key removed from the servers if it is lost.
 
 ## Root
 

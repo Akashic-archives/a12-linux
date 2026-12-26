@@ -6,3 +6,4 @@ app.organicmaps              # maps
 de.mm20.launcher2.release    # launcher (Kvaesitso)
 com.donnnno.arcticons        # icons
 helium314.keyboard           # keyboard (HeliBoard)
+net.sourceforge.opencamera   # camera (Open Camera)
