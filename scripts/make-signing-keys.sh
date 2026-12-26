@@ -14,10 +14,10 @@ names="releasekey platform shared media networkstack bluetooth sdk_sandbox nfc"
 [ ! -e "$out" ] || { echo "$out already exists, nothing changed" >&2; exit 1; }
 mkdir -p "$(dirname "$out")"
 
-read -rsp "New passphrase (12 characters or more): " KEYPASS; echo
+read -rsp "New passphrase (10 characters or more): " KEYPASS; echo
 read -rsp "Same passphrase again: " again; echo
 [ "$KEYPASS" = "$again" ] || { echo "they are different, nothing created" >&2; exit 1; }
-[ ${#KEYPASS} -ge 12 ] || { echo "too short, nothing created" >&2; exit 1; }
+[ ${#KEYPASS} -ge 10 ] || { echo "too short, nothing created" >&2; exit 1; }
 export KEYPASS
 
 # Work on a temporary file, so an interrupted run leaves no half-made keystore.

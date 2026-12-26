@@ -35,7 +35,7 @@ memory is unlikely.
 - [ ] Private signing keys. Decided: sign LineageOS 21 without Google apps ourselves.
       The image from 2026-12-20 has security patches from 2026-12-01 [code].
       [`make-signing-keys.sh`](../scripts/make-signing-keys.sh) creates the keys, tested
-      with throwaway keys. The script that signs the image is not written yet
+      with throwaway keys. See [signing.md](signing.md) for the script that signs the image
 - [ ] Test `phone-profile.sh apply`, then consider defaults in the system image
 
 ## Saving apps and settings
