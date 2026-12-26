@@ -32,8 +32,10 @@ memory is unlikely.
 - [ ] Bluetooth audio, headphone jack, GPS while moving
 - [ ] Other rear cameras and maximum brightness, with Phh Treble Settings
 - [ ] Newer security patches: try LineageOS 21 with DSU first
-- [ ] Private signing keys: the publisher's list shows signed images only with Google apps
-      (`arm64_bgN-signed`). Use that, or sign an image without Google apps ourselves
+- [ ] Private signing keys. Decided: sign LineageOS 21 without Google apps ourselves.
+      The image from 2026-12-20 has security patches from 2026-12-01 [code].
+      [`make-signing-keys.sh`](../scripts/make-signing-keys.sh) creates the keys, tested
+      with throwaway keys. The script that signs the image is not written yet
 - [ ] Test `phone-profile.sh apply`, then consider defaults in the system image
 
 ## Saving apps and settings
