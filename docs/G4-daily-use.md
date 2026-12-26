@@ -32,6 +32,8 @@ memory is unlikely.
 - [ ] Bluetooth audio, headphone jack, GPS while moving
 - [ ] Other rear cameras and maximum brightness, with Phh Treble Settings
 - [ ] Newer security patches: try LineageOS 21 with DSU first
+- [ ] Private signing keys: the publisher's list shows signed images only with Google apps
+      (`arm64_bgN-signed`). Use that, or sign an image without Google apps ourselves
 - [ ] Test `phone-profile.sh apply`, then consider defaults in the system image
 
 ## Saving apps and settings
@@ -79,8 +81,10 @@ Weak points of this installation [device]:
 
 - Android patches from March 2025. Kernel and drivers from October 2024.
 - `ro.adb.secure=0`: with USB debugging on, any computer gets access without a prompt.
-- The system is signed with public test keys, so a malicious app could pretend to be part
-  of the system [assumption]. Install apps only from F-Droid.
+- The system is signed with Android's public test keys. The certificate of
+  `framework-res.apk` is the same as the published AOSP platform key [code], and Lineage
+  warns about it [owner]. Anyone can sign an app with that key and get the rights of a
+  system app. Install apps only from F-Droid.
 - The bootloader is unlocked. Data is encrypted, but a stolen phone can be modified.
 
 So: USB debugging and rooted debugging off, a strong screen lock, a separate SSH key only
