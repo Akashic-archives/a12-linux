@@ -253,3 +253,23 @@ device identifiers, so do not publish them whole.
 
 - Undo: flash the image of flash 9 the same way, or the full stock firmware
 - Result: pending
+
+## Flash 11 (G5): LineageOS 21 signed with our own keys
+
+- Date: planned 2026-12-26
+- Image: `super-lineage-21-signed.img`, made by `scripts/sign-gsi.py` and
+  `scripts/make-gsi-super.py` from `lineage-21.0-20261220-UNOFFICIAL-arm64_bvN.img.gz`
+  (1152548929 bytes, MD5 `fd058d2c680917b3ecfe15a9fba5df98`, matches the publisher,
+  SHA-256 `466edaa14aa87b7187839ced6d656ab945e2a3ba3a9ad317eb167589889e26f1`)
+- Image size: 5060613168 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `11e3d80cb86fc6cb03c552ca418e6a1a1293fed226a3b42e8d7049d0538e7fc7`
+- KG STATE before: `CHECKING`
+- Command, from `firmware/g3-super`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-lineage-21-signed.img
+
+- Then: wipe data in recovery. Tried directly without DSU, decided by the owner.
+- Undo: flash 9's image the same way and wipe, or the full stock firmware
+- Screen: pending
+- Result: pending

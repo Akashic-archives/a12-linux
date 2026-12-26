@@ -32,18 +32,23 @@ Never use its kernels, device trees, uniLoader port or TWRP images.
    `odin4`, `pmbootstrap flasher`, `fastboot`, `mtkclient`, and `dd` over adb.
    Print the command, explain it, and let the owner run it.
 2. Only these partitions may be proposed for custom images:
-   `boot`, `recovery`, `vbmeta`, `dtbo`, `super`, `userdata`.
+   `vbmeta`, `dtbo`, `super`, `userdata`. `boot` and `recovery` only for a specific,
+   researched experiment, because M3 showed that a changed `boot` restarts in a loop.
 3. Never propose writing to the preloader, bootloader (`lk`), TEE, modem, `efs`,
    `nvram`, `nvdata`, `protect1`, `protect2` or `persist`.
    Exception: restoring complete, unmodified stock firmware for this model.
+   Download mode, our way back, depends on the bootloader.
 4. Never repartition and never use a different PIT file.
 5. Never flash firmware with a bootloader revision below 6.
 6. Never relock the bootloader while anything custom is installed.
 7. Stop if Download mode shows KG State "Prenormal". Only stock images may be
-   flashed in that state. After any factory reset, connect to the internet and
-   confirm `rlcState : Checking` over adb before restarting.
+   flashed in that state. After a wipe, start LineageOS, not Samsung's Android. If
+   Samsung's Android is started after a wipe, connect to the internet and confirm
+   `rlcState : Checking` over adb before restarting.
 8. Before each flash, record the image's SHA-256, its size, the partition's size,
    and how to undo the change.
+9. Never publish the private signing keys or their passphrase, and never ask for the
+   passphrase. Check every self-made image with its script before proposing a flash.
 
 ## Working rules
 
@@ -81,9 +86,12 @@ Do not start a milestone until the previous one is done.
 - [x] G3: **GO**. LineageOS 19.1 runs from `super`. See `docs/G3-super-install.md`
 - [ ] G4: Used daily for a few weeks, problems documented
 
-### Idea, not planned
+- [ ] G5: LineageOS 21 signed with our own keys. See `docs/signing.md`
 
-- [ ] N1: a normal Linux system in `super`, started by Samsung's untouched `boot`
+### Own Linux track (keeps Samsung's `boot` and kernel), after G5
+
+- [ ] N1: a tiny self-built Linux in the `system` slot of `super`, started by Samsung's
+      untouched `boot`. First goal: SSH over USB
 
 ### G1 details
 

@@ -24,6 +24,8 @@ you do this at your own risk.
 | [G2: hardware checked on LineageOS](docs/G2-hardware-check.md) | Mostly working; Bluetooth audio and jack to test |
 | [G3: LineageOS installed in `super`](docs/G3-super-install.md) | **Works** 2026-12-23 |
 | [G4: used daily for a few weeks](docs/G4-daily-use.md) | Started 2026-12-23, scrolling is a bit glitchy |
+| [G5: LineageOS 21 signed with our own keys](docs/signing.md) | Image ready, not flashed yet |
+| N1: tiny self-built Linux on Samsung's kernel | Planned |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).

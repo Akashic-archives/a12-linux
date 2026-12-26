@@ -1,5 +1,5 @@
 # Written by scripts/phone-profile.sh save. You can edit the values.
-system screen_brightness 28
+system screen_brightness 98
 system screen_brightness_mode 0
 system screen_off_timeout 60000
 system accelerometer_rotation 0
