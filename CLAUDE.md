@@ -91,7 +91,7 @@ Do not start a milestone until the previous one is done.
 ### Own Linux track (keeps Samsung's `boot` and kernel), after G5
 
 - [ ] N1: a tiny self-built Linux in the `system` slot of `super`, started by Samsung's
-      untouched `boot`. First goal: SSH over USB
+      untouched `boot`. First goal: SSH over USB. See `docs/N1-tiny-linux.md`
 
 ### G1 details
 
