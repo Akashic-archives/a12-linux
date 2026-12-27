@@ -25,7 +25,7 @@ you do this at your own risk.
 | [G3: LineageOS installed in `super`](docs/G3-super-install.md) | **Works** 2026-12-23 |
 | [G4: used daily for a few weeks](docs/G4-daily-use.md) | Started 2026-12-23, scrolling is a bit glitchy |
 | [G5: LineageOS 21 signed with our own keys](docs/signing.md) | **Works**, Bluetooth crashes, other hardware not rechecked |
-| [N1: tiny self-built Linux on Samsung's kernel](docs/N1-tiny-linux.md) | Researching |
+| [N1: tiny self-built Linux on Samsung's kernel](docs/N1-tiny-linux.md) | Step 1 built, not flashed yet |
 
 The full plan and safety rules are in [CLAUDE.md](CLAUDE.md).
 Flash attempts are recorded in [LOG.md](LOG.md).

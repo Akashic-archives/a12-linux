@@ -1,0 +1,35 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Akashic-archives
+# Test only. Imitates the start program in Samsung's boot image: prepare /dev, /proc
+# and /sys, mount system read-only, make it the root folder, start /system/bin/init.
+b=/bin/busybox
+
+$b mount -t tmpfs tmpfs /dev
+$b mkdir /dev/pts /dev/block
+$b mount -t devpts devpts /dev/pts
+$b mount -t proc proc /proc
+$b mount -t sysfs sysfs /sys
+$b mknod /dev/kmsg c 1 11
+$b mknod /dev/null c 1 3
+$b mknod /dev/random c 1 8
+$b mknod /dev/urandom c 1 9
+$b mknod /dev/ptmx c 5 2
+$b mknod /dev/block/dm-0 b $($b tr : ' ' < /sys/class/block/vda/dev)
+
+$b mount -t tmpfs tmpfs /mnt
+$b cp /testfiles/* /mnt/
+$b mount -t ext4 -o ro /dev/block/dm-0 /system
+for folder in dev proc sys mnt; do
+  $b mount --move /$folder /system/$folder
+done
+
+# Add the test to the list of programs that are started.
+$b cp /system/etc/inittab /system/mnt/inittab
+echo '::once:/mnt/test' >> /system/mnt/inittab
+$b mount --bind /system/mnt/inittab /system/etc/inittab
+
+exec > /system/dev/kmsg 2>&1
+cd /system
+$b mount --move . /
+exec $b chroot . /system/bin/init selinux_setup

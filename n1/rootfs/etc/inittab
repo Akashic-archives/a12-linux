@@ -1,0 +1,9 @@
+# What BusyBox init starts. Format: terminal::when:command
+::sysinit:/etc/rc
+::respawn:/sbin/syslogd -n -O /run/messages
+::respawn:/usr/sbin/dropbear -F -r /etc/dropbear/host_key -p 172.16.42.1:22
+::respawn:/usr/sbin/udhcpd -f /run/udhcpd.conf
+::respawn:/sbin/watchdog -F -t 10 -T 30 /dev/watchdog
+# Second way in if the network fails: a shell on the USB serial port.
+ttyGS0::askfirst:-/bin/sh
+::shutdown:/bin/umount -a -r

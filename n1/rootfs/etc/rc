@@ -1,0 +1,80 @@
+#!/bin/sh
+# Runs once at start, before SSH. Samsung's boot image has already mounted /dev,
+# /proc, /sys, system (this image, read-only), vendor and /metadata.
+# One buzz: this script runs. Two: USB is set up. Three: all done.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+log() { echo "n1: $*" > /dev/kmsg; echo "n1: $*"; }
+sign() {    # buzz and blink the screen, so we can see how far it got
+  buzzer=/sys/class/timed_output/vibrator/enable
+  light=/sys/class/backlight/panel/brightness
+  i=0
+  while [ $i -lt "$1" ]; do
+    [ -e $buzzer ] && echo 150 > $buzzer
+    [ -e $light ] && echo 20 > $light
+    sleep 0.3
+    [ -e $light ] && echo 200 > $light
+    sleep 0.4
+    i=$((i + 1))
+  done
+}
+
+mount -t tmpfs -o mode=755 tmpfs /run
+exec > /run/rc.log 2>&1
+mountpoint -q /proc || mount -t proc proc /proc
+mountpoint -q /sys || mount -t sysfs sysfs /sys
+mountpoint -q /dev/pts || { mkdir -p /dev/pts; mount -t devpts devpts /dev/pts; }
+log "started"
+
+# --- Protect the phone: nothing below may write to the internal storage ---
+umount /metadata || log "metadata was not mounted"
+for block in /sys/class/block/mmcblk0*; do
+  mknod /run/block b $(tr ':' ' ' < $block/dev)
+  blockdev --setro /run/block
+  rm /run/block
+  [ "$(cat $block/ro)" = 1 ] || log "WARNING: $block is still writable"
+done
+rm -rf /dev/block
+log "internal storage is read-only"
+
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+mount -t tmpfs -o mode=700 tmpfs /root
+cp -a /etc/skel/. /root/
+hostname a12
+ifconfig lo up
+sign 1
+
+# --- USB: a network card and a serial port ---
+ready=/sys/module/musb_hdrc/parameters/kernel_init_done
+[ -e $ready ] && echo 1 > $ready        # Samsung's own start scripts do this too
+mount -t configfs configfs /config
+g=/config/usb_gadget/g1
+mkdir $g
+echo 0x1d6b > $g/idVendor        # Linux Foundation
+echo 0x0104 > $g/idProduct       # multifunction gadget
+echo 0x0200 > $g/bcdUSB
+echo 0xEF > $g/bDeviceClass; echo 2 > $g/bDeviceSubClass; echo 1 > $g/bDeviceProtocol
+mkdir $g/strings/0x409
+echo "a12-linux" > $g/strings/0x409/manufacturer
+echo "Tiny Linux" > $g/strings/0x409/product
+mkdir $g/functions/ncm.usb0 $g/functions/acm.gs0
+echo 02:a1:25:00:00:01 > $g/functions/ncm.usb0/dev_addr
+echo 02:a1:25:00:00:02 > $g/functions/ncm.usb0/host_addr
+mkdir $g/configs/b.1 $g/configs/b.1/strings/0x409
+echo 500 > $g/configs/b.1/MaxPower
+echo "ncm_acm" > $g/configs/b.1/strings/0x409/configuration
+ln -s $g/functions/ncm.usb0 $g/configs/b.1/f1
+ln -s $g/functions/acm.gs0 $g/configs/b.1/f2
+for udc in /sys/class/udc/*; do echo "${udc##*/}" > $g/UDC; break; done
+log "USB controller: $(cat $g/UDC)"
+
+mdev -s                          # create the remaining device files
+card=$(cat $g/functions/ncm.usb0/ifname)
+ifconfig "$card" 172.16.42.1 netmask 255.255.255.0 up
+sed "s/@CARD@/$card/" /etc/udhcpd.conf.in > /run/udhcpd.conf
+log "network card $card is up"
+sign 2
+
+log "done"
+sleep 1
+sign 3

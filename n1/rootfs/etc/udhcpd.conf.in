@@ -1,0 +1,7 @@
+# Gives the computer an address. No router, so its internet is left alone.
+start 172.16.42.2
+end 172.16.42.2
+interface @CARD@
+lease_file /run/udhcpd.leases
+pidfile /run/udhcpd.pid
+option subnet 255.255.255.0
