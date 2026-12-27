@@ -279,14 +279,14 @@ device identifiers, so do not publish them whole.
 
 ## Flash 12 (N1, step 1): our own tiny Linux
 
-- Date: planned 2026-12-27
+- Date: 2026-12-27
 - Image: `super-n1-step1.img`, made by `n1/build.sh` and `scripts/make-gsi-super.py`.
   It contains `n1-step1.img`, SHA-256
   `377a20faaf74e1e0dfbd8d8efbe14f111e4999bb36c11d13bb4110a99c14fc0b`
 - Image size: 1720660440 bytes (sparse), 5679087616 bytes unpacked
 - Partition size: `super`, 5679087616 bytes
 - SHA-256: `c608d6dc74e028ff64f482fd670fe6521cbf4b7cdf2ce253a5c6d7f440449a3e`
-- KG STATE before: check in Download mode
+- KG STATE before: not reported
 - Command, from `firmware/n1`:
 
       ../../tools/samloader-3.0.0/samloader flash -p super super-n1-step1.img
@@ -294,5 +294,26 @@ device identifiers, so do not publish them whole.
 - No wipe. The system does not use `userdata`.
 - Undo: flash `super-lineage-21-signed.img` (flash 11) the same way. Lineage's data should
   still be there [assumption]
+- Screen: 6 buzzes and blinks (1 + 2 + 3), so the start script ran to the end [owner]
+- Result: **works**, after two fixes in the running system. At first SSH timed out. The USB
+  serial port showed a healthy system whose network packets were held back or damaged. With
+  RNDIS instead of NCM and `sg` off, SSH works [device]. See
+  [N1](docs/N1-tiny-linux.md#result-on-the-phone). Both fixes are lost at a restart
+
+## Flash 13 (N1, step 1b): USB network fixes built in
+
+- Date: planned
+- Image: `super-n1-step1b.img`, made like flash 12. It contains `n1-step1b.img`, SHA-256
+  `9b2e571765731e0e9600809166bf807ca5c995fabf84764e9132614aa3511a25`
+- Image size: 1720660440 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `37ae4ec38b4c4a110bd8372153bb30373d938ae9b6f010d9026bf4da9fa4f86f`
+- KG STATE before: check in Download mode
+- Command, from `firmware/n1`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-n1-step1b.img
+
+- No wipe
+- Undo: flash `super-lineage-21-signed.img` (flash 11) the same way
 - Screen: pending
 - Result: pending
