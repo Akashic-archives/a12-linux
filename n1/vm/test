@@ -1,0 +1,67 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Akashic-archives
+# Test only. Runs inside the virtual machine, next to the tiny Linux.
+#   test           run all tests and switch off
+#   test pc CARD   the part that plays the computer at the other end of the cable
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export HOME=/root
+
+if [ "$1" = pc ]; then
+  echo $$ > /tmp/pc.pid
+  sleep 3                       # wait until the network card has been moved here
+  ifconfig "$2" up
+  udhcpc -q -n -i "$2" -s /mnt/dhcp
+  dropbearkey -t ed25519 -f /tmp/wrong > /dev/null 2>&1
+  echo "ssh with the right key:"
+  ssh -i /tmp/key root@172.16.42.1 \
+    'id -un; uname -m; echo "home is $HOME"; echo x > /root/file && echo "home is writable"' 2>&1
+  echo "ssh with a real terminal:"
+  script -q -c "ssh -t -i /tmp/key root@172.16.42.1 tty" /dev/null 2>&1
+  echo "ssh with a wrong key:"
+  ssh -i /tmp/wrong root@172.16.42.1 id 2>&1 < /dev/null
+  echo "end of ssh test"
+  exit
+fi
+
+exec > /dev/kmsg 2>&1
+say() { while read -r line; do echo "TEST $line"; done; }
+
+sleep 8
+say < /run/rc.log
+
+card=
+for i in /sys/class/net/*; do
+  [ "$(cat $i/address)" = 02:a1:25:00:00:02 ] && card=${i##*/}
+done
+echo "TEST computer side of USB: ${card:-NOT FOUND}"
+
+mkdir -p /root/.ssh
+cp /mnt/known_hosts /root/.ssh/
+cp /mnt/key /tmp/key
+chmod 600 /tmp/key
+unshare -n /mnt/test pc "$card" > /tmp/pc.log 2>&1 &
+sleep 1
+/mnt/moveif "$card" "$(cat /tmp/pc.pid)" | say
+i=0
+while [ $i -lt 60 ] && ! grep -q "end of ssh" /tmp/pc.log; do
+  sleep 1
+  i=$((i + 1))
+done
+say < /tmp/pc.log
+grep dropbear /run/messages | say
+ls -ld /root /root/.ssh /root/.ssh/authorized_keys | say
+
+for block in /sys/class/block/mmcblk0*; do
+  echo "TEST ${block##*/} read-only: $(cat $block/ro)"
+done
+mknod /tmp/disk b $(tr : ' ' < /sys/class/block/mmcblk0p1/dev)
+echo "TEST try to write to the internal storage:"
+dd if=/dev/zero of=/tmp/disk bs=512 count=1 2>&1 | say
+echo "TEST files for the internal storage in /dev: $(find /dev -name 'mmcblk0*' | wc -l)"
+
+echo "TEST serial port: $(ls -l /dev/ttyGS0)"
+ps | grep -E 'dropbear|udhcpd|watchdog|init' | grep -v grep | say
+mount | say
+echo "TEST finished"
+poweroff

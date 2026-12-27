@@ -276,3 +276,23 @@ device identifiers, so do not publish them whole.
   enforcing, `ro.adb.secure=1` and KG `CHECKING` [device]. It first started with the old
   19.1 data, then the data was wiped. Touch works after locking, with the touch fix and one
   more restart [owner]. Bluetooth crashes, see [signing.md](docs/signing.md)
+
+## Flash 12 (N1, step 1): our own tiny Linux
+
+- Date: planned 2026-12-27
+- Image: `super-n1-step1.img`, made by `n1/build.sh` and `scripts/make-gsi-super.py`.
+  It contains `n1-step1.img`, SHA-256
+  `377a20faaf74e1e0dfbd8d8efbe14f111e4999bb36c11d13bb4110a99c14fc0b`
+- Image size: 1720660440 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `c608d6dc74e028ff64f482fd670fe6521cbf4b7cdf2ce253a5c6d7f440449a3e`
+- KG STATE before: check in Download mode
+- Command, from `firmware/n1`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-n1-step1.img
+
+- No wipe. The system does not use `userdata`.
+- Undo: flash `super-lineage-21-signed.img` (flash 11) the same way. Lineage's data should
+  still be there [assumption]
+- Screen: pending
+- Result: pending
