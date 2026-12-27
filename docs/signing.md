@@ -58,4 +58,8 @@ All other files are identical to the original, checked file by file.
   Android 14 stops on that answer. The signing is probably not the cause [assumption].
   To try: Phh Treble Settings > Misc features > the Bluetooth workaround > Mediatek. The
   app has this choice [code], but the exact menu name and the effect are not checked.
+- **F-Droid** crashed once while installing apps [owner]. Android kept no crash report
+  [device], so the cause is unknown. All 8 apps were installed in the end [device].
+- **Button order**: `phone-profile.sh` did not save it before 2026-12-26. It now also saves
+  the touch fix settings and a few from LineageOS's own settings store.
 - Not tested again on 21: cameras, sound, fingerprint, GPS and battery life.

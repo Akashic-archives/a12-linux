@@ -27,16 +27,35 @@ system lockscreen_sounds_enabled
 system status_bar_show_battery_percent
 secure ui_night_mode
 secure navigation_mode
+secure sysui_nav_bar_inverse
+secure doze_always_on
 secure long_press_timeout
 secure lock_screen_show_notifications
 secure charging_sounds_enabled
 global window_animation_scale
 global transition_animation_scale
 global animator_duration_scale
+global stay_on_while_plugged_in
 global auto_time
 global auto_time_zone
+lineage_system status_bar_clock
+lineage_system status_bar_battery_style
+lineage_system qs_quick_pulldown
+lineage_system double_tap_sleep_gesture
+lineage_system navigation_bar_hint
+lineage_system navigation_bar_menu_arrow_keys
+lineage_secure volume_panel_on_left
+lineage_secure qs_show_brightness_slider
 "
 
+# setting get|put SPACE KEY [VALUE]. "lineage_..." is LineageOS's own store.
+setting() {
+  local action=$1 space=$2; shift 2
+  case $space in
+    lineage_*) phone settings --lineage "$action" "${space#lineage_}" "$@" ;;
+    *) phone settings "$action" "$space" "$@" ;;
+  esac
+}
 phone() { adb shell "$@" </dev/null | tr -d '\r'; }
 entries() { sed 's/#.*//' "$1" | awk 'NF'; }
 installed() { phone pm list packages -3 | sed 's/^package://' | sort; }
@@ -49,10 +68,10 @@ missing_apps() {
 changed_settings() {
   local space key value
   while read -r space key value; do
-    if ! [[ $space =~ ^(system|secure|global)$ && $key =~ ^[a-z0-9_]+$ &&
+    if ! [[ $space =~ ^(lineage_)?(system|secure|global)$ && $key =~ ^[a-z0-9_]+$ &&
             $value =~ ^[A-Za-z0-9._-]+$ ]]; then
       echo "skipped, not a simple setting: $space $key $value" >&2
-    elif [ "$(phone settings get "$space" "$key")" != "$value" ]; then
+    elif [ "$(setting get "$space" "$key")" != "$value" ]; then
       echo "$space $key $value"
     fi
   done < <(entries "$settings")
@@ -69,7 +88,7 @@ save() {
     echo "# Written by scripts/phone-profile.sh save. You can edit the values."
     while read -r space key; do
       [ -n "$space" ] || continue
-      value=$(phone settings get "$space" "$key")
+      value=$(setting get "$space" "$key")
       [ "$value" = null ] || [ -z "$value" ] || echo "$space $key $value"
     done <<< "$keys"
   } > "$settings.new"
@@ -89,7 +108,7 @@ apply() {
   [ "$answer" = y ] || { echo "nothing changed"; exit 0; }
   while read -r space key value; do
     [ -n "$space" ] || continue
-    phone settings put "$space" "$key" "$value"
+    setting put "$space" "$key" "$value"
   done <<< "$(changed_settings)"
   # F-Droid checks and updates the apps itself, so only open each app's page.
   if ! installed | grep -qx org.fdroid.fdroid; then
