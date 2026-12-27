@@ -16,6 +16,7 @@ if [ "$1" = pc ]; then
   echo "ssh with the right key:"
   ssh -i /tmp/key root@172.16.42.1 \
     'id -un; uname -m; echo "home is $HOME"; echo x > /root/file && echo "home is writable"' 2>&1
+  echo "3 MB from the phone: $(ssh -i /tmp/key root@172.16.42.1 'head -c 3000000 /dev/zero' | wc -c)"
   echo "ssh with a real terminal:"
   script -q -c "ssh -t -i /tmp/key root@172.16.42.1 tty" /dev/null 2>&1
   echo "ssh with a wrong key:"
@@ -32,7 +33,7 @@ say < /run/rc.log
 
 card=
 for i in /sys/class/net/*; do
-  [ "$(cat $i/address)" = 02:a1:25:00:00:02 ] && card=${i##*/}
+  case "$(readlink $i/device/driver)" in */rndis_host) card=${i##*/} ;; esac
 done
 echo "TEST computer side of USB: ${card:-NOT FOUND}"
 

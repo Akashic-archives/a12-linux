@@ -1,6 +1,7 @@
 # N1: a tiny self-built Linux
 
-Status: **step 1 built and tested in a virtual machine**. Not flashed yet.
+Status: **step 1 runs on the phone** (flash 12). SSH over USB works after two fixes made
+while it was running. The image with both fixes built in is not flashed yet.
 
 Wish: like starting straight into a root terminal, with Wi-Fi, compiled by ourselves as far
 as possible [owner].
@@ -79,14 +80,53 @@ BusyBox 1.38.0 and Dropbear 2026.95. The finished system is about 2 MB.
   that on purpose, but not by accident.
 - **SSH** listens only on the USB network, and password login is not compiled in.
 - **Serial port**: a second way in over USB, **without a password**. Holding the phone is
-  enough, as with the unlocked bootloader. To be removed once SSH works.
-- **Signs**: one buzz and blink = started, two = USB is ready, three = done.
+  enough, as with the unlocked bootloader. It made the repair below possible. To be removed
+  once the system is reliable.
+- **Signs**: one buzz and blink = started, two more = USB is ready, three more = done. So 6
+  in total means that the whole start script ran.
 
 Tested in the virtual machine: start, network address, SSH with the right key, SSH refused
-with a wrong key, terminal, and writing to a fake internal storage refused. **Not** tested:
-Samsung's real start program, kernel, USB controller, buzzer and screen.
+with a wrong key, terminal, 3 MB transfer, and writing to a fake internal storage refused.
+
+### Result on the phone
+
+Samsung's start program accepts our system, and the start script runs to the end. Storage is
+read-only (all 52 `mmcblk0*` entries), buzzer, backlight and serial port work, and the phone
+stayed up for more than 1.5 hours [device]. About 100 MB of 3747 MB memory is used.
+
+SSH did not work at first, because of two problems in Samsung's USB network driver. The
+virtual machine has neither, since it uses the standard driver.
+
+1. **NCM holds packets back.** The phone only sent when 31 packets were waiting: 10 pings gave
+   nothing, 200 gave exactly 6 × 31 [device]. The standard driver sends a part-filled bundle
+   after a short time (`TX_TIMEOUT_NSECS` in `f_ncm.c`). That does not seem to happen here.
+   Fix: use **RNDIS** instead of NCM.
+2. **Damaged packets.** The driver says it can send a packet in pieces (`sg` on), but data
+   packets then arrive with a wrong checksum: exactly 10 in every SSH attempt. RNDIS alone did
+   not make SSH work. Fix: turn `sg` off, with our small program `n1/src/offload.c`. After
+   that: no wrong checksums [device].
+
+With both fixes, ping takes about 1 ms, and 50 MB took 2 s from the phone and 4 s to the
+phone [device]. The reasons inside the driver are not proven, only what we measured.
 
 ### Why Samsung's 4.19 kernel
 
 The kernel is inside `boot`, and the phone rejects a changed `boot` ([M3](M3-boot-test.md)).
 `KEXEC`, the normal way to start another kernel from a running one, is off [code].
+
+### Idea for later: a newer kernel through a kexec module
+
+`kexec` might be added as a kernel module. Nobody is known to have done it on this phone.
+
+- For it: modules are allowed and need no signature (`MODULE_SIG` is off) [device].
+- To solve: modules must match Samsung's kernel exactly (`MODVERSIONS` is on) [device], so
+  Samsung's kernel source is needed.
+- To solve: the module needs functions that the kernel does not offer to modules
+  [assumption], and all processor cores but one must be stopped cleanly.
+- To solve: a new kernel needs a description of this phone's hardware (device tree) and
+  drivers. Its own screen, touch and Wi-Fi support is a separate, long job.
+- Starting point: [crosbreaker/kexec](https://github.com/crosbreaker/kexec), experimental.
+  Its arm64 part is not verified by its author.
+- Risk: it runs in memory, so a failed try should end in a normal restart [assumption].
+  Internal storage must be read-only first. A new kernel must not get storage drivers at the
+  start.

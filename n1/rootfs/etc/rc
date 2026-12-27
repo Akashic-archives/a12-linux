@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs once at start, before SSH. Samsung's boot image has already mounted /dev,
 # /proc, /sys, system (this image, read-only), vendor and /metadata.
-# One buzz: this script runs. Two: USB is set up. Three: all done.
+# One buzz: this script runs. Two more: USB is set up. Three more: all done (6 in total).
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 log() { echo "n1: $*" > /dev/kmsg; echo "n1: $*"; }
@@ -44,7 +44,8 @@ hostname a12
 ifconfig lo up
 sign 1
 
-# --- USB: a network card and a serial port ---
+# --- USB: a network card (RNDIS) and a serial port ---
+# Not NCM: in Samsung's kernel it only sends once 31 packets are waiting.
 ready=/sys/module/musb_hdrc/parameters/kernel_init_done
 [ -e $ready ] && echo 1 > $ready        # Samsung's own start scripts do this too
 mount -t configfs configfs /config
@@ -57,19 +58,20 @@ echo 0xEF > $g/bDeviceClass; echo 2 > $g/bDeviceSubClass; echo 1 > $g/bDevicePro
 mkdir $g/strings/0x409
 echo "a12-linux" > $g/strings/0x409/manufacturer
 echo "Tiny Linux" > $g/strings/0x409/product
-mkdir $g/functions/ncm.usb0 $g/functions/acm.gs0
-echo 02:a1:25:00:00:01 > $g/functions/ncm.usb0/dev_addr
-echo 02:a1:25:00:00:02 > $g/functions/ncm.usb0/host_addr
+mkdir $g/functions/rndis.usb0 $g/functions/acm.gs0
+echo 02:a1:25:00:00:01 > $g/functions/rndis.usb0/dev_addr
+echo 02:a1:25:00:00:02 > $g/functions/rndis.usb0/host_addr
 mkdir $g/configs/b.1 $g/configs/b.1/strings/0x409
 echo 500 > $g/configs/b.1/MaxPower
-echo "ncm_acm" > $g/configs/b.1/strings/0x409/configuration
-ln -s $g/functions/ncm.usb0 $g/configs/b.1/f1
+echo "rndis_acm" > $g/configs/b.1/strings/0x409/configuration
+ln -s $g/functions/rndis.usb0 $g/configs/b.1/f1
 ln -s $g/functions/acm.gs0 $g/configs/b.1/f2
 for udc in /sys/class/udc/*; do echo "${udc##*/}" > $g/UDC; break; done
 log "USB controller: $(cat $g/UDC)"
 
 mdev -s                          # create the remaining device files
-card=$(cat $g/functions/ncm.usb0/ifname)
+card=$(cat $g/functions/rndis.usb0/ifname)
+offload "$card" off              # the driver damages packets that are sent in pieces
 ifconfig "$card" 172.16.42.1 netmask 255.255.255.0 up
 sed "s/@CARD@/$card/" /etc/udhcpd.conf.in > /run/udhcpd.conf
 log "network card $card is up"

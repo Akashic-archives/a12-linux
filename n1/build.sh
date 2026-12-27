@@ -98,6 +98,7 @@ cp "$work/build/dropbear-phone/dropbearmulti" "$root/usr/bin/"
 ln -s ../bin/dropbearmulti "$root/usr/sbin/dropbear"
 for name in dbclient dropbearkey scp; do ln -s dropbearmulti "$root/usr/bin/$name"; done
 ln -s dropbearmulti "$root/usr/bin/ssh"
+$target-gcc -Os -static -s -Wall -o "$root/usr/sbin/offload" "$here/src/offload.c"
 cp "$keys/host_key" "$root/etc/dropbear/host_key"
 cp "$keys/ssh_key.pub" "$root/etc/skel/.ssh/authorized_keys"
 chmod 700 "$root/etc/skel/.ssh" "$root/etc/dropbear"
