@@ -21,6 +21,9 @@ BUSYBOX=busybox-1.38.0
 BUSYBOX_SHA=34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2
 DROPBEAR=dropbear-2026.95
 DROPBEAR_SHA=931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36
+TERMINUS=terminus-font-4.49.1
+TERMINUS_SHA=d961c1b781627bf417f9b340693d64fc219e0113ad3a3af1a3424c7aa373ef79
+FONT=${FONT:-ter-u24n}      # letters on the screen: 24 pixels high, n = normal, b = bold
 
 fetch() {   # fetch URL SHA256, then unpack into build/
   local file=$work/src/${1##*/}
@@ -74,6 +77,11 @@ for kind in host phone; do    # host: only the key tools, for use on this comput
   mkdir done
 done
 
+[ -d "$work/build/$TERMINUS" ] ||
+  fetch https://downloads.sourceforge.net/project/terminus-font/terminus-font-4.49/$TERMINUS.tar.gz \
+    $TERMINUS_SHA
+python3 -I "$here/src/font.py" "$work/build/$TERMINUS/$FONT.bdf" > "$work/build/font.h"
+
 echo "== keys (stay in private/n1, never published)"
 [ -f "$keys/ssh_key" ] || ssh-keygen -q -t ed25519 -N '' -C a12 -f "$keys/ssh_key"
 [ -f "$keys/host_key" ] ||
@@ -98,7 +106,9 @@ cp "$work/build/dropbear-phone/dropbearmulti" "$root/usr/bin/"
 ln -s ../bin/dropbearmulti "$root/usr/sbin/dropbear"
 for name in dbclient dropbearkey scp; do ln -s dropbearmulti "$root/usr/bin/$name"; done
 ln -s dropbearmulti "$root/usr/bin/ssh"
-$target-gcc -Os -static -s -Wall -o "$root/usr/sbin/offload" "$here/src/offload.c"
+for name in offload fbshell; do       # our own programs
+  $target-gcc -Os -static -s -Wall -I"$work/build" -o "$root/usr/sbin/$name" "$here/src/$name.c"
+done
 cp "$keys/host_key" "$root/etc/dropbear/host_key"
 cp "$keys/ssh_key.pub" "$root/etc/skel/.ssh/authorized_keys"
 chmod 700 "$root/etc/skel/.ssh" "$root/etc/dropbear"

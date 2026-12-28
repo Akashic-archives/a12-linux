@@ -4,6 +4,8 @@
 ::respawn:/usr/sbin/dropbear -F -r /etc/dropbear/host_key -p 172.16.42.1:22
 ::respawn:/usr/sbin/udhcpd -f /run/udhcpd.conf
 ::respawn:/sbin/watchdog -F -t 10 -T 30 /dev/watchdog
+# The terminal on the phone's screen. Type into it from SSH with: fbshell type
+::respawn:/usr/sbin/fbshell
 # Second way in if the network fails: a shell on the USB serial port.
 ttyGS0::askfirst:-/bin/sh
 ::shutdown:/bin/umount -a -r

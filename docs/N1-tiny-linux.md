@@ -1,7 +1,7 @@
 # N1: a tiny self-built Linux
 
-Status: **step 1 done** (flash 13): it starts by itself and SSH over USB works. Working on
-step 2, the screen.
+Status: **step 1 done** (flash 13): it starts by itself and SSH over USB works. Step 2, a
+terminal on the screen, works when started by hand. Its image is not flashed yet.
 
 Wish: like starting straight into a root terminal, with Wi-Fi, compiled by ourselves as far
 as possible [owner].
@@ -31,8 +31,10 @@ firmware, **[owner]** tried by hand, **[assumption]** not proven.
   that draws text.
 - Visible 720 × 1600, memory for three pictures. Each line is 736 pixels (2944 bytes) long.
   32 bits per pixel, in the byte order red, green, blue, alpha [device].
-- `FBIOPAN_DISPLAY` is accepted [device]. To find out: is it needed for every picture?
-  `n1/src/fbtest.c` draws a test picture.
+- `FBIOPAN_DISPLAY` is accepted [device]. We call it after every change. Not tested: whether
+  the screen also updates without it.
+- The test picture of `n1/src/fbtest.c` was right: colors, order, not slanted. The round
+  corners and the camera notch hide some pixels [owner].
 
 ### Touch
 
@@ -111,6 +113,22 @@ virtual machine has neither, since it uses the standard driver.
 
 With both fixes, ping takes about 1 ms, and 50 MB took 2 s from the phone and 4 s to the
 phone [device]. The reasons inside the driver are not proven, only what we measured.
+
+## Step 2
+
+`n1/src/fbshell.c` is our own small terminal. It starts a shell, understands the usual control
+codes of the Linux console (`TERM=linux`) and draws the text into `/dev/fb0`: 58 columns and
+61 rows. The top 88 pixels stay empty for the notch and the corners.
+
+- Letters: [Terminus](https://terminus-font.sourceforge.net) 4.49.1 (SIL Open Font License),
+  converted from its source by `n1/src/font.py`. Other sizes: `FONT=ter-u32n n1/build.sh`,
+  up to 16 pixels wide.
+- Typing, until touch works: run `fbshell type` in an SSH session. Ctrl-] ends it.
+- Picture of the screen on the PC: see `n1/screenshot.py`.
+
+Tested on the phone, started from memory [device]: colors, accents, box drawing, `vi`, `top`,
+200000 lines in 3.8 s, 300 KB of random data, and leaving the shell. Characters that take two
+columns (Chinese, emoji) are not supported.
 
 ### Why Samsung's 4.19 kernel
 
