@@ -1,7 +1,7 @@
 # N1: a tiny self-built Linux
 
-Status: **step 1 runs on the phone** (flash 12). SSH over USB works after two fixes made
-while it was running. The image with both fixes built in is not flashed yet.
+Status: **step 1 done** (flash 13): it starts by itself and SSH over USB works. Working on
+step 2, the screen.
 
 Wish: like starting straight into a root terminal, with Wi-Fi, compiled by ourselves as far
 as possible [owner].
@@ -29,7 +29,10 @@ firmware, **[owner]** tried by hand, **[assumption]** not proven.
   virtual machines (`DRM_VIRTIO_GPU`) [code]. So no normal Wayland desktop at first.
 - There is no text console on the screen (`VT` is off) [code]. We need our own small program
   that draws text.
-- To find out: pixel format, and whether each picture must be sent with `FBIOPAN_DISPLAY`.
+- Visible 720 × 1600, memory for three pictures. Each line is 736 pixels (2944 bytes) long.
+  32 bits per pixel, in the byte order red, green, blue, alpha [device].
+- `FBIOPAN_DISPLAY` is accepted [device]. To find out: is it needed for every picture?
+  `n1/src/fbtest.c` draws a test picture.
 
 ### Touch
 
@@ -57,7 +60,7 @@ properties, or a small replacement written by us.
 
 ## Plan, one step per flash
 
-- [ ] 1. Boot, network over USB, SSH. Screen and Wi-Fi unused
+- [x] 1. Boot, network over USB, SSH. Screen and Wi-Fi unused
 - [ ] 2. Text on the screen
 - [ ] 3. Touch
 - [ ] 4. Wi-Fi

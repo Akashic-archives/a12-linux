@@ -302,18 +302,19 @@ device identifiers, so do not publish them whole.
 
 ## Flash 13 (N1, step 1b): USB network fixes built in
 
-- Date: planned
+- Date: 2026-12-27
 - Image: `super-n1-step1b.img`, made like flash 12. It contains `n1-step1b.img`, SHA-256
   `9b2e571765731e0e9600809166bf807ca5c995fabf84764e9132614aa3511a25`
 - Image size: 1720660440 bytes (sparse), 5679087616 bytes unpacked
 - Partition size: `super`, 5679087616 bytes
 - SHA-256: `37ae4ec38b4c4a110bd8372153bb30373d938ae9b6f010d9026bf4da9fa4f86f`
-- KG STATE before: check in Download mode
+- KG STATE before: `CHECKING` [owner]
 - Command, from `firmware/n1`:
 
       ../../tools/samloader-3.0.0/samloader flash -p super super-n1-step1b.img
 
 - No wipe
 - Undo: flash `super-lineage-21-signed.img` (flash 11) the same way
-- Screen: pending
-- Result: pending
+- Screen: 6 buzzes [owner]
+- Result: **works**. SSH connects without any setup by hand, 50 MB arrived complete, and all
+  52 storage entries are read-only [device]
