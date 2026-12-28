@@ -318,3 +318,22 @@ device identifiers, so do not publish them whole.
 - Screen: 6 buzzes [owner]
 - Result: **works**. SSH connects without any setup by hand, 50 MB arrived complete, and all
   52 storage entries are read-only [device]
+
+## Flash 14 (N1, step 2): a terminal on the screen
+
+- Date: planned
+- Image: `super-n1-step2.img`, made like flash 12. It contains `n1-step2.img`, SHA-256
+  `a41396079d331dd9353d8b4c8a61d47a5267f655e46366cc63e9f364356a35e1`
+- Image size: 1720660440 bytes (sparse), 5679087616 bytes unpacked
+- Partition size: `super`, 5679087616 bytes
+- SHA-256: `5e2766379f215dad2415294056b66578a28975561142f52eb4ad81f22a99462c`
+- KG STATE before: check in Download mode
+- Command, from `firmware/n1`:
+
+      ../../tools/samloader-3.0.0/samloader flash -p super super-n1-step2.img
+
+- No wipe
+- Undo: flash `super-n1-step1b.img` (flash 13) or `super-lineage-21-signed.img` (flash 11)
+  the same way
+- Screen: pending
+- Result: pending
